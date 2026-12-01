@@ -326,8 +326,7 @@ Healthcare_SLM/
 │   └── task2/
 │
 ├── notebooks/
-│   ├── Task1_Abbreviation_Resolution.ipynb
-│   └── Task2_Discharge_Simplification.ipynb
+│   ├── demo.ipynb
 │
 ├── README.md
 └── requirements.txt
@@ -457,6 +456,4 @@ Special thanks to the developers and research communities behind Qwen, NLLB, MeD
 
 ---
 
-\<p align="center">
-&#x20; ⭐ If you find this project interesting, consider giving the repository a star!
-\</p>
+
