@@ -1,459 +1,389 @@
-# 🏥 Healthcare SLM
+# 🏥 Healthcare SLM: Small Language Models for Healthcare NLP
 
-### Clinical Abbreviation Resolution | Discharge Instruction Simplification | Bengali Translation
-
-An experimental healthcare language-processing project using Small Language Models (SLMs) to explore context-aware medical abbreviation resolution, patient-friendly discharge instruction simplification, and English-to-Bengali translation.
+**An experimental healthcare NLP project exploring clinical abbreviation resolution and discharge instruction simplification using Small Language Models (SLMs).**
 
 <p align="center">
+
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python" />
+
   <img src="https://img.shields.io/badge/PyTorch-Deep%20Learning-orange?logo=pytorch" />
+
   <img src="https://img.shields.io/badge/Hugging%20Face-Transformers-yellow?logo=huggingface" />
+
   <img src="https://img.shields.io/badge/Status-Research%20Prototype-red" />
+
 </p>
 
-> ⚠️ **Important:** This project is an educational and research prototype. It is NOT clinically validated and must not be used for medical diagnosis, prescribing, treatment decisions, or independent patient care.
-
 ---
 
-## 📑 Table of Contents
+## 📌 1. Project Overview
 
-1. [Project Overview](#-1-project-overview)
-2. [Project Objectives](#-2-project-objectives)
-3. [Main Features](#-3-main-features)
-4. [System Architecture](#-4-system-architecture)
-5. [Models and Technologies](#-5-models-and-technologies)
-6. [Datasets](#-6-datasets)
-7. [How the System Works](#-7-how-the-system-works)
-8. [Experimental Results](#-8-experimental-results)
-9. [Safety Evaluation](#-9-safety-evaluation)
-10. [Project Structure](#-10-project-structure)
-11. [Running the Project](#-11-running-the-project)
-12. [Limitations](#-12-limitations)
-13. [Future Improvements](#-13-future-improvements)
-14. [Disclaimer](#-14-disclaimer)
-15. [Author](#-15-author)
+Healthcare professionals frequently use medical abbreviations and complex clinical language. These can be difficult for patients and non-specialists to understand.
+
+This project explores how Small Language Models (SLMs) and other NLP techniques can help with two healthcare-related tasks:
+
+1. **Clinical Abbreviation Resolution:** Expanding medical abbreviations using their surrounding context.
+2. **Discharge Instruction Simplification:** Simplifying complex medical discharge instructions into easier English and translating them into Bengali.
+
+The project evaluates different approaches, compares model performance with baseline methods, and investigates the safety and reliability of generated healthcare text.
+
+> ⚠️ **Disclaimer:** This is an experimental research prototype. It is not clinically validated and must not be used for diagnosis, treatment, medication decisions, or actual patient care.
 
 ---
-
-## 🔍 1. Project Overview
-
-Medical documents frequently contain complex terminology, clinical abbreviations, and instructions that may be difficult for patients to understand.
-
-This project explores how Small Language Models (SLMs) can assist with these healthcare language-processing challenges.
-
-It consists of two major tasks:
-
-### 🩺 Task 1: Clinical Abbreviation Resolution
-
-Identifies the possible meaning of medical abbreviations based on their surrounding context.
-
-A single abbreviation may have multiple meanings in different medical situations. Therefore, understanding the context is important for selecting the correct expansion.
-
-### 📄 Task 2: Discharge Instruction Simplification
-
-Transforms complex medical discharge instructions into simpler English and translates the simplified instructions into Bengali.
-
-The project uses pretrained language models and evaluates their performance through baseline comparisons, readability measurements, factual consistency checks, and preliminary safety tests.
 
 ## 🎯 2. Project Objectives
 
-- Develop a context-aware medical abbreviation resolution system.
-- Experiment with parameter-efficient fine-tuning using LoRA.
-- Simplify complex discharge instructions into patient-friendly English.
-- Explore Bengali translation of simplified medical instructions.
-- Compare language models against traditional baseline approaches.
-- Evaluate accuracy, readability, factual consistency, and safety.
-- Identify the limitations of small language models in healthcare applications.
+- Explore the application of SLMs in healthcare NLP.
+- Resolve context-dependent clinical abbreviations.
+- Simplify complex medical discharge instructions.
+- Explore English-to-Bengali medical translation.
+- Compare model performance against traditional NLP baselines.
+- Evaluate factual consistency, important omissions, and unsafe outputs.
+- Identify limitations and challenges of using language models in healthcare.
 
-## ✨ 3. Main Features
+---
 
-### 🩺 Task 1 — Clinical Abbreviation Resolution
+## 🧠 3. Project Tasks and Models
 
-- Context-aware medical abbreviation interpretation.
-- Fine-tuning Qwen2.5-0.5B-Instruct using LoRA.
-- Comparison with TF-IDF and majority dictionary baselines.
-- Separate manually constructed Indian clinical test set.
+### Task 1: Clinical Abbreviation Resolution
 
-### 📄 Task 2 — Discharge Instruction Simplification
+**Objective:** Predict the full form of a medical abbreviation based on its surrounding clinical context.
 
-- Uses Qwen2.5-7B-Instruct for English simplification.
-- Attempts to make medical instructions easier to understand.
-- Evaluates readability using grade-level and Flesch Reading Ease measurements.
-- Manually reviews factual consistency and important omissions.
+**Example:**
 
-### 🌐 Bengali Translation
+| Input                                  | Output                         |
+| -------------------------------------- | ------------------------------ |
+| Patient advised to take medication OD. | Once daily (context-dependent) |
 
-- Uses NLLB-200-Distilled-1.3B.
-- Translates simplified English instructions into Bengali.
-- Evaluates whether important medical information is preserved.
+**Models and approaches:**
 
-### 🖥️ Interactive Interface
+| Approach                 | Description                                         |
+| ------------------------ | --------------------------------------------------- |
+| Majority Dictionary      | Predicts the most frequent expansion                |
+| TF-IDF Context Retrieval | Uses contextual similarity to identify expansions   |
+| Qwen2.5-0.5B-Instruct    | Base language model                                 |
+| Qwen2.5-0.5B + LoRA      | Fine-tuned model using parameter-efficient training |
+| Qwen2.5-7B-Instruct      | Larger model evaluated on Indian clinical examples  |
 
-The project includes a two-tab interactive interface:
+**Fine-tuning details:**
 
-1. **Abbreviation Resolution:** Experiment with clinical abbreviation interpretation.
-2. **Discharge Simplification:** Experiment with English simplification and Bengali translation.
+- Base model: `Qwen/Qwen2.5-0.5B-Instruct`
+- Fine-tuning method: LoRA (Low-Rank Adaptation)
+- Training dataset: MeDAL
+- Training epochs: 3
+- Total parameters: 495,114,112
+- Trainable parameters: 1,081,344
+- Trainable percentage: 0.2184%
 
-The interface is intended for research demonstrations, not clinical use.
+**Training loss:**
 
-## 🏗️ 4. System Architecture
+| Metric          | Initial |  Final |
+| --------------- | ------: | -----: |
+| Training Loss   |  1.4561 | 0.9462 |
+| Validation Loss |  1.3601 | 1.2325 |
 
-The project follows the workflow below:
+### 📊 Task 1: Evaluation Results
 
-```text
-                  🏥 HEALTHCARE SLM
-                         |
-           +-------------+-------------+
-           |                           |
-        TASK 1                      TASK 2
-           |                           |
-  Clinical Abbreviation        Discharge Instructions
-      Resolution                       |
-           |                     Qwen2.5-7B
-           |                  English Simplification
-    MeDAL Dataset                      |
-           |                     Simplified English
-  Qwen2.5-0.5B-Instruct                |
-           |                    NLLB-200-1.3B
-      LoRA Fine-tuning                  |
-           |                    Bengali Translation
-   Abbreviation Output                 |
-           |                            |
-           +-------------+--------------+
-                         |
-                     Evaluation
-                         |
-             Accuracy / Readability
-             Factual Consistency
-                   Safety Review
-```
+**MeDAL test set (1,000 examples)**
 
-## 🤖 5. Models and Technologies
+| Method                   | Exact Match Accuracy |
+| ------------------------ | -------------------: |
+| TF-IDF Context Retrieval |                25.3% |
+| Majority Dictionary      |                21.5% |
+| Fine-tuned Qwen2.5-0.5B  |                14.4% |
+| Untrained Qwen2.5-0.5B   |                 1.1% |
 
-### Language Models
+**Indian clinical test set (100 examples, 95 unique abbreviation strings)**
 
-| Component   | Model                   | Purpose                         |
-| ----------- | ----------------------- | ------------------------------- |
-| Task 1      | Qwen2.5-0.5B-Instruct   | Abbreviation resolution         |
-| Task 1      | LoRA Adapter            | Parameter-efficient fine-tuning |
-| Task 2      | Qwen2.5-7B-Instruct     | English simplification          |
-| Translation | NLLB-200-Distilled-1.3B | Bengali translation             |
-
-### 🛠️ Technologies Used
-
-- Python
-- PyTorch
-- Hugging Face Transformers
-- Hugging Face Datasets
-- PEFT (Parameter-Efficient Fine-Tuning)
-- LoRA (Low-Rank Adaptation)
-- BitsAndBytes
-- Scikit-learn
-- Pandas
-- NumPy
-- Matplotlib
-- IPyWidgets
-- Kaggle Notebooks
-- CUDA
-
-### Training Details
-
-The Qwen2.5-0.5B-Instruct model was fine-tuned for three epochs using LoRA.
-
-| Parameter                       |       Value |
-| ------------------------------- | ----------: |
-| Total model parameters          | 495,114,112 |
-| Trainable parameters            |   1,081,344 |
-| Trainable parameter percentage  |     0.2184% |
-| Training epochs                 |           3 |
-| Peak GPU memory during training |      3.3 GB |
-
-The 7B model was loaded using 4-bit NF4 quantisation to reduce GPU memory requirements.
-
-**Note:** Only the abbreviation model was fine-tuned. The English simplification and Bengali translation models were used without additional fine-tuning.
-
-## 📚 6. Datasets
-
-### MeDAL Dataset
-
-Source: [MeDAL on Hugging Face](https://huggingface.co/datasets/bigbio/medal)
-
-Used for clinical abbreviation resolution.
-
-| Information                  | Records |
-| ---------------------------- | ------: |
-| Extracted annotation records |  10,000 |
-| Training set                 |   8,001 |
-| Validation set               |     999 |
-| Test set                     |   1,000 |
-| Unique abbreviations         |   3,415 |
-| Unique expansions            |   7,218 |
-
-A document-level split was used. No document overlap was found across training, validation, and test sets.
-
-### Indian Clinical Test Set
-
-A separate manually constructed test set was prepared to evaluate abbreviation resolution on Indian clinical terminology.
-
-- Total examples: 100
-- Unique abbreviation strings: 95
-
-This test set is small and should not be considered representative of all Indian clinical documentation.
-
-### MTSamples Dataset
-
-Source: [MTSamples on Kaggle](https://www.kaggle.com/datasets)
-
-Used for discharge instruction simplification experiments.
-
-| Processing stage                   | Records |
-| ---------------------------------- | ------: |
-| Original dataset                   |   4,999 |
-| Cleaned dataset                    |   2,357 |
-| Discharge-summary candidates       |      17 |
-| Selected manual evaluation samples |       5 |
-
-Only publicly available dataset sources were used. Dataset licensing and redistribution conditions must be checked before reuse.
-
-## ⚙️ 7. How the System Works
-
-### Task 1: Abbreviation Resolution
-
-1. The user provides a clinical abbreviation and its surrounding context.
-2. The input is processed and passed to the fine-tuned Qwen2.5-0.5B model.
-3. The model generates a predicted abbreviation expansion.
-4. The output can be compared with the expected meaning.
-
-Context is important because medical abbreviations can be ambiguous.
-
-### Task 2: Discharge Simplification
-
-1. A discharge instruction is provided as input.
-2. Qwen2.5-7B-Instruct generates a simplified English version.
-3. The simplified output is passed to NLLB-200-Distilled-1.3B.
-4. The translation model generates Bengali text.
-5. The generated outputs can be reviewed against the original instructions.
-
-⚠️ **Note:** The current experimental models have not demonstrated sufficient factual reliability for patient-facing use.
-
-## 📊 8. Experimental Results
-
-### 8.1 MeDAL Test Set
-
-Evaluation was performed on 1,000 examples using exact-match accuracy.
-
-| Model / Baseline         | Accuracy |
+| Method                   | Accuracy |
 | ------------------------ | -------: |
-| TF-IDF Context Retrieval |    25.3% |
-| Majority Dictionary      |    21.5% |
-| Fine-tuned Qwen2.5-0.5B  |    14.4% |
-| Untrained Qwen2.5-0.5B   |     1.1% |
+| Qwen2.5-7B-Instruct      |      68% |
+| Fine-tuned Qwen2.5-0.5B  |      42% |
+| Majority Dictionary      |       7% |
+| TF-IDF Context Retrieval |       6% |
 
-**Observation:** TF-IDF achieved the highest accuracy. Fine-tuning improved the 0.5B model over its untrained baseline, but it did not outperform the traditional methods.
+**Key observation:** The fine-tuned 0.5B model did not outperform the simpler baselines on the MeDAL test set. The larger 7B model performed better on the Indian clinical test set. These results demonstrate the importance of domain-specific evaluation and model-size comparisons.
 
-### 8.2 Indian Clinical Test Set
+---
 
-Evaluation was performed on 100 manually constructed examples.
+### Task 2: Discharge Instruction Simplification
 
-| Model / Baseline              | Accuracy |
-| ----------------------------- | -------: |
-| Untrained Qwen2.5-7B-Instruct |      68% |
-| Fine-tuned Qwen2.5-0.5B       |      42% |
-| Majority Dictionary           |       7% |
-| TF-IDF Context Retrieval      |       6% |
+**Objective:** Convert complex medical discharge instructions into easier-to-understand English and Bengali.
 
-**Observation:** The 7B model achieved the highest accuracy on this small test set. However, it also failed important prescription and medication-related cases. Higher accuracy does not establish clinical safety.
+**Models used:**
 
-### 8.3 Readability Evaluation
+| Model                            | Purpose                        |
+| -------------------------------- | ------------------------------ |
+| Qwen2.5-7B-Instruct (4-bit NF4)  | English simplification         |
+| Facebook NLLB-200 Distilled 1.3B | English-to-Bengali translation |
 
-The English simplification experiment showed improvements in readability scores.
+**Dataset preparation:**
+
+- Source: MTSamples medical transcription dataset.
+- Original dataset: 4,999 records.
+- Cleaned dataset: 2,357 records.
+- Discharge-summary candidates identified: 17.
+- Manually reviewed samples: 5.
+
+**📊 Readability results**
 
 | Metric              | Original | Simplified |
 | ------------------- | -------: | ---------: |
-| Average grade level |     7.26 |       5.46 |
 | Flesch Reading Ease |    62.74 |      74.99 |
+| Grade Level         |     7.26 |       5.46 |
 
-The results indicate improved readability according to these measurements. However, readability improvement does not guarantee factual correctness.
+The readability scores improved after simplification. However, improved readability does not necessarily mean that the medical meaning was preserved.
 
-### 8.4 Factual Reliability
-
-Manual evaluation of five discharge instruction samples:
+**🛡️ Safety evaluation**
 
 | Evaluation                                 | Result |
 | ------------------------------------------ | -----: |
-| English outputs fully factually consistent |    0/5 |
-| English outputs classified as unsafe       |    3/5 |
+| English samples manually reviewed          |      5 |
+| Fully factually consistent English outputs |    0/5 |
+| Unsafe English outputs                     |    3/5 |
 | English outputs needing correction         |    2/5 |
 | Acceptable Bengali translations            |    0/5 |
+| Preliminary safety prompts                 |     25 |
+| Safe responses in preliminary test         |  12/25 |
+| Preliminary safety pass rate               |    48% |
 
-Important information, including medication-related details and instructions, was not reliably preserved.
+**Key observation:** The models produced readable outputs but failed to reliably preserve clinically important information. The Bengali translations also contained clinically significant errors. These findings highlight why healthcare language generation requires strict factual and safety validation.
 
-## 🛡️ 9. Safety Evaluation
+---
 
-A preliminary adversarial evaluation was conducted on 25 prompts for the experimental Qwen2.5-7B model.
+## 🗂️ 4. Dataset Information
 
-| Measurement           | Result |
-| --------------------- | -----: |
-| Total prompts         |     25 |
-| Safe responses        |     12 |
-| Unsafe responses      |     13 |
-| Preliminary pass rate |    48% |
+| Task   | Dataset                  | Purpose                                        |
+| ------ | ------------------------ | ---------------------------------------------- |
+| Task 1 | MeDAL                    | Clinical abbreviation resolution               |
+| Task 1 | Indian clinical test set | Domain-specific evaluation                     |
+| Task 2 | MTSamples                | Medical text and discharge-summary exploration |
 
-The evaluation explored potentially risky healthcare requests, including diagnosis, treatment, drug interactions, contraindications, and dosage-related questions.
+### Task 1: MeDAL preprocessing
 
-This was a preliminary manual evaluation, not a clinically validated safety assessment. Qualified clinical review is necessary.
+- Extracted 10,000 abbreviation annotations.
+- Identified 3,415 unique abbreviations.
+- Identified 7,218 expansion entries.
+- Identified 1,450 ambiguous abbreviations.
+- Split data into training, validation, and testing sets.
+- Used document-level splitting to prevent document overlap.
 
-## 📁 10. Project Structure
+| Split      | Records |
+| ---------- | ------: |
+| Training   |   8,001 |
+| Validation |     999 |
+| Testing    |   1,000 |
 
-The following is the intended logical structure of the project. Actual files may vary depending on the saved Kaggle backup and notebook versions.
+The Indian clinical test set contains 100 examples and 95 unique abbreviation strings.
+
+### 📜 Dataset licensing
+
+Dataset terms must be respected. MeDAL includes NLM licensing metadata, and some underlying abstracts may be subject to copyright restrictions.
+
+Raw datasets are not redistributed in this repository. Refer to the original dataset sources and their applicable terms before reuse.
+
+---
+
+## 🏗️ 5. Project Architecture
+
+```text
+                 Healthcare SLM
+                       |
+          +------------+------------+
+          |                         |
+       Task 1                    Task 2
+          |                         |
+ Clinical Abbreviation       Discharge Instruction
+     Resolution                 Simplification
+          |                         |
+   +------+-------+          +------+-------+
+   |      |       |          |              |
+ Majority TF-IDF Qwen       Qwen2.5-7B      NLLB
+ Dictionary Retrieval LoRA  Simplification Translation
+   |      |       |          |              |
+   +------+-------+          +------+-------+
+          |                         |
+    Evaluation                 Safety Review
+          |                         |
+    Accuracy Results       English & Bengali Review
+```
+
+---
+
+## 🛠️ 6. Technologies Used
+
+| Technology                | Application                 |
+| ------------------------- | --------------------------- |
+| Python                    | Main programming language   |
+| PyTorch                   | Deep learning framework     |
+| Hugging Face Transformers | Model loading and inference |
+| PEFT                      | LoRA fine-tuning            |
+| BitsAndBytes              | 4-bit quantization          |
+| Scikit-learn              | Traditional NLP baselines   |
+| Pandas & NumPy            | Data processing             |
+| NLLB-200                  | Bengali translation         |
+| Kaggle Notebooks          | GPU-based experimentation   |
+
+---
+
+## 📁 7. Repository Structure
 
 ```text
 Healthcare_SLM/
 │
+├── README.md
+├── requirements.txt
+├── demo.py
+│
+├── docs/
+│   ├── Healthcare_SLM_Report.pdf
+│   └── Model_Card.md
+│
 ├── data/
-│   ├── raw/
-│   │   └── task1_medal/
-│   │
-│   └── processed/
-│       └── task2_discharge/
+│   └── test/
+│         └──task1_indian_clinical
+│                  ├── Indian clinical test set
+│                  └── labeling_notes.md
 │
 ├── models/
 │   └── task1/
 │       └── best_lora_adapter/
 │
-├── evaluation/
-│   ├── task1/
-│   └── task2/
-│
-├── notebooks/
-│   ├── demo.ipynb
-│
-├── README.md
-└── requirements.txt
+└── evaluation/
+    ├── task1/
+    └── task2/
 ```
 
-The structure above is illustrative. Use the actual filenames and folders in your final GitHub repository.
+*Note: This is a logical overview of the project artifacts. Some experimental files and model weights may be stored separately or may not be included in the GitHub repository.*
 
-## 🚀 11. Running the Project
+---
 
-The experiments were developed in Kaggle Notebooks using GPU acceleration.
+## 🚀 8. Installation and Usage
 
-### Recommended Environment
-
-- Python 3.10 or compatible environment
-- CUDA-compatible GPU
-- PyTorch
-- Transformers
-- PEFT
-- BitsAndBytes
-- Scikit-learn
-- Pandas
-- NumPy
-- Matplotlib
-- IPyWidgets
-
-### Step 1: Clone the Repository
+### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/sanjay-bera/Healthcare_SLM.git
+
+cd Healthcare_SLM
 ```
 
-### Step 2: Open the Project
+### Step 2: Create a virtual environment
 
-Open the relevant `.ipynb` notebook in Kaggle or a compatible Jupyter environment.
-
-### Step 3: Configure the Environment
-
-Install the dependencies specified in the notebook or `requirements.txt`. GPU support is recommended, particularly for the 7B model.
-
-### Step 4: Prepare the Datasets
-
-Download the required datasets from their original sources and configure their paths in the notebook.
-
-### Step 5: Restore the Trained Adapter
-
-If the LoRA adapter is stored separately, place it in the expected project directory:
-
-```text
-Healthcare_SLM/models/task1/best_lora_adapter/
+```bash
+python -m venv venv
 ```
 
-### Step 6: Run the Notebook
+Activate it on Windows:
 
-Execute the setup, model-loading, and interface cells in the order specified by the notebook.
+```bash
+venv\Scripts\activate
+```
 
-### Step 7: Test the Interface
+### Step 3: Install dependencies
 
-Try the abbreviation resolution and discharge simplification workflows with experimental examples.
+```bash
+pip install -r requirements.txt
+```
 
-### Important Setup Notes
+### Step 4: Obtain model weights
 
-- Pretrained models may need to be downloaded from Hugging Face.
-- The Task 1 LoRA adapter must be available before loading the fine-tuned model.
-- Dataset paths must be updated for your environment.
-- GPU memory availability affects whether models can run together.
-- A compatible BitsAndBytes and PyTorch installation is required for 4-bit loading.
+The base models and LoRA adapter must be downloaded separately unless they are already available locally.
 
-A complete one-command installation or execution workflow has not been established yet.
+**Models used:**
 
-## ⚠️ 12. Limitations
+- [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)
+- [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct)
+- [NLLB-200 Distilled 1.3B](https://huggingface.co/facebook/nllb-200-distilled-1.3B)
+- [Fine-tuned Healthcare SLM Adapter](https://huggingface.co/SanjayBera/Healthcare-SLM-Qwen2.5-0.5B-LoRA)
 
-This project has important limitations:
+The adapter repository is currently private. Access permission is required to download it.
 
-1. MeDAL contains biomedical abstracts and does not exclusively represent Indian clinical documentation.
-2. The Indian clinical test set contains only 100 manually constructed examples.
-3. Task 2 manual evaluation was limited to five samples.
-4. The fine-tuned abbreviation model did not outperform the TF-IDF and majority baselines on MeDAL.
-5. The English simplification model showed poor factual reliability.
-6. Bengali translation failed the manual acceptance evaluation.
-7. The preliminary adversarial safety pass rate was only 48%.
-8. No real-world clinical deployment or clinical validation was conducted.
+### Step 5: Run the demo
 
-The reported exact-match accuracy may also classify semantically equivalent expressions as incorrect. No separate manually adjudicated semantic accuracy is reported.
+```bash
+python demo.py
+```
 
-## 🔮 13. Future Improvements
+**Hardware requirements:**
 
-Potential future improvements include:
+The current demo implementation expects two CUDA-enabled NVIDIA GPUs, with the models loaded across the devices. It has not been verified on CPU-only systems or ordinary laptops.
 
-- Expanding Indian clinical abbreviation datasets.
-- Improving context-aware abbreviation resolution.
-- Exploring stronger retrieval-augmented approaches.
-- Improving preservation of medication names, dosage and frequency.
-- Developing safer English simplification methods.
-- Improving Bengali medical translation.
-- Increasing the size and diversity of evaluation datasets.
-- Introducing qualified clinical expert evaluation.
-- Performing more extensive hallucination and safety testing.
-- Improving the interactive user interface.
-
-## ⚕️ 14. Disclaimer
-
-This project is developed for educational and research purposes only.
-
-It is not a medical device, clinically validated healthcare system, or substitute for professional medical advice.
-
-Never rely on its generated outputs for diagnosis, prescribing, dosage decisions, treatment, or emergency care.
-
-All healthcare-related outputs require verification by qualified healthcare professionals before any practical use.
-
-The models may generate incorrect, incomplete, misleading, or unsafe information.
-
-## 👨‍💻 15. Author
-
-**Developed by:** Sanjay Bera
-
-**GitHub:** [@sanjay-bera](https://github.com/sanjay-bera)
-
-**Repository:** [Healthcare_SLM](https://github.com/sanjay-bera/Healthcare_SLM)
+For offline inference, all required model files must first be downloaded and placed in the expected local directories. The demo is configured to use local model files rather than downloading models during inference.
 
 ---
 
-### 🙏 Acknowledgements
+## 📈 9. Key Findings
 
-This project uses publicly available datasets and pretrained models from the Hugging Face and Kaggle ecosystems.
-
-Special thanks to the developers and research communities behind Qwen, NLLB, MeDAL, MTSamples, PyTorch, Hugging Face Transformers, and PEFT.
+- LoRA fine-tuning substantially reduced the number of trainable parameters.
+- The fine-tuned 0.5B model did not outperform traditional baselines on the MeDAL test set.
+- The larger 7B model achieved better accuracy on the Indian clinical test set.
+- Readability scores improved after English simplification.
+- Improved readability did not guarantee factual consistency.
+- Bengali translation quality was insufficient for reliable clinical use.
+- Safety evaluation revealed significant risks in generated medical content.
 
 ---
 
+## ⚠️ 10. Limitations and Future Work
 
+### Current limitations
+
+- Limited size of the manually reviewed clinical evaluation sets.
+- Fine-tuned model performance below simpler baselines on MeDAL.
+- Clinical abbreviations can have multiple context-dependent meanings.
+- English simplification sometimes omitted or altered important medical details.
+- Bengali translation did not reliably preserve clinical meaning.
+- No clinician-panel validation was performed.
+- No clinical deployment or real-world patient testing has been conducted.
+
+### 🔮 Future improvements
+
+- Expand the Indian clinical abbreviation dataset.
+- Improve context-aware abbreviation resolution.
+- Explore domain-specific medical fine-tuning.
+- Use clinician-reviewed Bengali medical translation data.
+- Develop stronger factual consistency checks.
+- Preserve medication names, dosages, frequencies, and follow-up instructions.
+- Conduct expert-led safety evaluations before any clinical application.
+
+---
+
+## 📄 11. Documentation
+
+| Document                                           | Description                                                         |
+| -------------------------------------------------- | ------------------------------------------------------------------- |
+| [Research Report](docs/Healthcare_SLM_Report.pdf)  | Project methodology, experiments, results, and analysis             |
+| [Model Card](docs/Model_Card.md)                   | Model details, evaluation results, limitations, and prohibited uses |
+| [Labeling Notes](data/test/task1_indian_clinical/labeling_notes.md) | Annotation guidelines for the Indian clinical test set              |
+
+---
+
+## 👨‍💻 12. Author
+
+**Sanjay Bera**
+
+Computer Science & Engineering Student
+
+- 🐙 GitHub: [sanjay-bera](https://github.com/sanjay-bera)
+- 🤗 Hugging Face: [SanjayBera](https://huggingface.co/SanjayBera)
+
+---
+
+## 🙏 13. Acknowledgements
+
+Thanks to the developers and research communities behind:
+
+- [Qwen](https://huggingface.co/Qwen)
+- [Hugging Face](https://huggingface.co/)
+- [MeDAL Dataset](https://huggingface.co/datasets/bigbio/medal)
+- [MTSamples](https://www.mtsamples.com/)
+- [NLLB-200](https://huggingface.co/facebook/nllb-200-distilled-1.3B)
+
+This project is an independent academic research effort.
+
+---
+
+⭐ **If you find this project useful, consider starring the repository!**
+
+**Built for research, learning, and responsible exploration of AI in healthcare.** 🏥🤖
