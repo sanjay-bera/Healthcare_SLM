@@ -1,0 +1,5 @@
+Model,Correct,Accuracy (%)
+Majority Dictionary,215,21.5
+TF-IDF Context Retrieval,253,25.3
+Untrained Qwen2.5-0.5B,11,1.1
+Fine-tuned Qwen2.5-0.5B,144,14.4

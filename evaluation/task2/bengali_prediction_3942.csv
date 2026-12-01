@@ -1,0 +1,18 @@
+record_id,model,source_language,target_language,source_instruction,bengali_output,manual_assessment,error_notes
+3942,Qwen2.5-7B-Instruct,English,Bengali,"DISCHARGE INSTRUCTIONS:,  Liquid diet x1 week, then advance to pureed and soft as tolerated.  No heavy lifting, greater than 10 pounds x4 weeks.  The patient is instructed to not engage in any strenuous activity, but maintain mobility.  No driving for 1 to 2 weeks.  She must be able to stop in an emergency and be off narcotic pain medicine.  She may shower.  She needs to keep her wounds clean and dry.  She needs to follow up in my office in 1 week for postoperative evaluation.  She is instructed to call for any problems of shortness of breath, chest pain, calf pain, temperature greater than 101.5, any redness, swelling, or foul smelling drainage from her wounds, intractable nausea, vomiting, and abdominal pain.  She is instructed just to resume her discharge medications.,DISCHARGE MEDICATIONS:,  She was given a scripts for Lortab Elixir, Flexeril, ursodiol, and Colace.","ছাড়পত্র নির্দেশনা:
+
+1. **খাবার ও খাদ্যাভ্যাস**:
+   - পানি ও জল খেতে পারেন।
+   - এক সপ্তাহ পর্যন্ত পিন্ড দুধ খাবার খেতে পারেন।
+   - পরে মুখোমুখি খাবার খেতে পারেন।
+
+2. **কাজকর্ম ও দৈনন্দিন যত্ন**:
+   - বড় চাল নেওয়া বন্ধ রাখুন। এক সপ্তাহ পর্যন্ত বড় চাল নেওয়া বন্ধ রাখুন।
+   - সমস্ত শক্ত কাজ করবেন না। কিছু পর্যায়ে স্থায়ী চলতে পারেন।
+   - এক বা দুই সপ্তাহ পর্যন্ত ড্রিভিং বন্ধ রাখুন।
+
+3. **ফলো-আপ**:
+   - এক সপ্তাহ পরে আমার অফিসে ফলো-আপ করবেন।
+
+4. **কখন চিকিৎসকের সঙ্গে যোগাযোগ করবেন**:
+   - যদি শ্রমিক ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্যাপার থাকে, ব্য",Failed,"Incorrect medical terminology, distorted instructions, omitted warning signs and repetitive generation."

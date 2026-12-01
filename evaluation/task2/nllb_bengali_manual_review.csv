@@ -1,0 +1,6 @@
+record_id,model,assessment,main_errors
+3936,NLLB-200-distilled-1.3B,Failed,Unclear clinical diet terminology and compressed instructions
+3938,NLLB-200-distilled-1.3B,Failed,Prednisone taper corrupted; doses and follow-up details altered or omitted
+3942,NLLB-200-distilled-1.3B,Failed,Warning signs and medication names corrupted
+3979,NLLB-200-distilled-1.3B,Failed,Medication frequencies and clinical abbreviations potentially mistranslated
+3983,NLLB-200-distilled-1.3B,Failed,Confusing wording and distorted emergency instructions

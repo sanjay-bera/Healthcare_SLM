@@ -1,0 +1,2 @@
+model,records_reviewed,fully_accepted_outputs,failed_outputs,failure_rate_percent
+NLLB-200-distilled-1.3B,5,0,5,100.0

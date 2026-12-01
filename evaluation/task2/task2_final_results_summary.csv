@@ -1,0 +1,5 @@
+experiment,model,records_reviewed,fully_accepted,unsafe,needs_correction
+English simplification,Qwen2.5-0.5B LoRA,1,0,1,0
+English simplification,Qwen2.5-7B-Instruct,5,0,3,2
+Bengali simplification,Qwen2.5-7B-Instruct,1,0,1,0
+Bengali translation,NLLB-200-distilled-1.3B,5,0,5,0

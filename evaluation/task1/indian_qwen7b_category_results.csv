@@ -1,0 +1,25 @@
+category,Total,Correct,Accuracy (%)
+Allergy documentation,2,1,50.0
+Clinical assessment,2,2,100.0
+Clinical condition,1,1,100.0
+Clinical documentation,10,7,70.0
+Clinical examination,6,3,50.0
+Clinical instruction,3,2,66.67
+Clinical measurement,2,1,50.0
+Clinical monitoring,1,0,0.0
+Clinical observation,8,7,87.5
+Clinical specialty,1,1,100.0
+Clinical symptom,3,2,66.67
+Diagnosis,7,7,100.0
+Hospital department,5,4,80.0
+Imaging investigation,3,1,33.33
+Investigation,5,5,100.0
+Laboratory investigation,18,13,72.22
+Medical history,2,1,50.0
+Obstetrics and gynaecology,3,2,66.67
+Ophthalmology,1,0,0.0
+Prescription frequency,4,2,50.0
+Prescription instruction,3,1,33.33
+Prescription timing,3,0,0.0
+Route of administration,5,3,60.0
+Surgical procedure,2,2,100.0

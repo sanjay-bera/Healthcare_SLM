@@ -1,0 +1,32 @@
+
+# Core libraries
+numpy
+pandas
+scikit-learn
+matplotlib
+tqdm
+ipywidgets
+jupyter
+
+# Deep Learning
+torch
+torchvision
+torchaudio
+
+# Hugging Face
+transformers
+datasets
+accelerate
+huggingface-hub
+tokenizers
+safetensors
+
+# Fine-tuning
+peft
+bitsandbytes
+trl
+
+# NLP and evaluation
+sentencepiece
+sacrebleu
+evaluate
